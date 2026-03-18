@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Proxy Hub</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+padding:30px;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+#stats{
+text-align:center;
+margin-bottom:20px;
+color:#94a3b8;
+}
+
+.search{
+width:100%;
+max-width:700px;
+display:block;
+margin:auto;
+padding:12px;
+font-size:16px;
+border-radius:8px;
+border:none;
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+gap:12px;
+}
+
+.card{
+background:#1e293b;
+padding:12px;
+border-radius:10px;
+}
+
+.url{
+word-break:break-all;
+font-size:14px;
+color:#60a5fa;
+}
+
+.buttons{
+margin-top:8px;
+}
+
+button{
+background:#22c55e;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+margin-right:5px;
+cursor:pointer;
+font-size:12px;
+}
+
+.copy{
+background:#3b82f6;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Ultimate Proxy Hub</h1>
+<div id="stats"></div>
+
+<input class="search" id="search" placeholder="Search proxies...">
+
+<div class="grid" id="grid"></div>
+
+<script>
+
+const rawLinks = `
+https://canvas.com.correccion.cl/
+
+`;
+
+const urls = [...new Set(
+rawLinks
+.split(/\s+/)
+.filter(x=>x.startsWith("http"))
+)];
+
+const grid = document.getElementById("grid");
+const stats = document.getElementById("stats");
+
+stats.innerText = urls.length + " proxies loaded";
+
+urls.forEach(url=>{
+const card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<div class="url">${url}</div>
+<div class="buttons">
+<button onclick="window.open('${url}','_blank')">Open</button>
+<button class="copy" onclick="copy('${url}')">Copy</button>
+</div>
+`;
+
+grid.appendChild(card);
+});
+
+function copy(text){
+navigator.clipboard.writeText(text);
+}
+
+document.getElementById("search").addEventListener("keyup",e=>{
+let v=e.target.value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display =
+card.innerText.toLowerCase().includes(v)
+? "block":"none";
+});
+});
+
+</script>
+
+</body>
+</html>
